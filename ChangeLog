@@ -1,5 +1,7 @@
 2026-12-07  Giuliano Pintori <pintori@link.it>
 
+	* [Build] Avanzamento versione 2.0.1 (rilascio per GovPay 3.10.0).
+
 	* [Documentazione] README allineato al ramo 3.10.x: versioni dei driver
 	JDBC aggiornate a quelle di govpay-bom 2.0.6 (anche in
 	docker/jdbc-drivers/README.md); esclusione dell'analisi OWASP con
