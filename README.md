@@ -50,7 +50,7 @@ mvn clean install -P war     # war, per il deploy su application server
 Il profilo sceglie il packaging; il risultato è in `target/govpay-gde-api.jar` o `target/govpay-gde-api.war`. La build esegue i test e l'analisi OWASP Dependency-Check delle dipendenze; per escludere l'analisi OWASP, per esempio in sviluppo:
 
 ```bash
-mvn clean install -P jar -Dowasp=none
+mvn clean install -P jar -Ddependency-check.skip=true
 ```
 
 ## Configurazione
@@ -67,7 +67,7 @@ Le proprietà si impostano in `application.properties`, da riga di comando (`-D<
 | `spring.mvc.date-format` | `yyyy-MM-dd` | Formato delle date nei parametri |
 | `spring.mvc.datetime-format` | `yyyy-MM-dd'T'HH:mm:ssZZZ` | Formato di data e ora nei parametri |
 | `spring.mvc.throw-exception-if-no-handler-found` | `true` | Risponde con un errore applicativo sui path inesistenti |
-| `spring.jackson.default-property-inclusion` | `non_null` | Esclude i campi nulli dalle risposte JSON |
+| `spring.jackson.default-property-inclusion` | `non_null` | Senza effetto sulle risposte delle API: il mapper JSON del GDE include sempre i campi nulli (`WebConfig`) |
 | `server.error.whitelabel.enabled` | `true` | Pagina di errore di default di Spring Boot |
 | `spring.main.banner-mode` | `off` | Banner di Spring Boot all'avvio |
 | `springdoc.swagger-ui.version` | `@swagger-ui.version@` | Versione della Swagger UI, presa in build dal govpay-bom: springdoc la usa per il percorso del webjar. Da non cambiare |
@@ -127,10 +127,10 @@ I driver JDBC **non sono inclusi** nel fat jar e vanno forniti a runtime. Creare
 
 | Database   | Driver |
 |------------|--------|
-| PostgreSQL | [postgresql-42.7.14.jar](https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar) |
+| PostgreSQL | [postgresql-42.7.15.jar](https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar) |
 | MySQL      | [mysql-connector-j-26.10.0.jar](https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar) |
-| Oracle     | [ojdbc11-23.26.3.0.0.jar](https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.26.3.0.0/ojdbc11-23.26.3.0.0.jar) |
-| SQL Server | [mssql-jdbc-13.6.1.jre11.jar](https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/13.6.1.jre11/mssql-jdbc-13.6.1.jre11.jar) |
+| Oracle     | [ojdbc11-23.26.4.0.0.jar](https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc11/23.26.4.0.0/ojdbc11-23.26.4.0.0.jar) |
+| SQL Server | [mssql-jdbc-13.6.3.jre11.jar](https://repo1.maven.org/maven2/com/microsoft/sqlserver/mssql-jdbc/13.6.3.jre11/mssql-jdbc-13.6.3.jre11.jar) |
 | H2         | [h2-2.5.252.jar](https://repo1.maven.org/maven2/com/h2database/h2/2.5.252/h2-2.5.252.jar) |
 
 ### Jar standalone
@@ -154,11 +154,11 @@ Il war usa il datasource dell'application server, indicato con `spring.datasourc
 | Origine | Dove si trova |
 |---------|---------------|
 | Release (tag) | Allegato alla [release GitHub](https://github.com/link-it/govpay-gde-api/releases) come `govpay-gde-api-<tag>.war` |
-| Sviluppo (push su `main`, versione SNAPSHOT) | Nell'immagine `linkitaly/govpay-gde-api-dev:<versione>`, in `/opt/govpay-gde/dist/govpay-gde-api.war` |
+| Sviluppo (push su `main` e sui rami di linea `3.10.x`/`3.11.x`, versione SNAPSHOT) | Nell'immagine `linkitaly/govpay-gde-api-dev:<versione>`, in `/opt/govpay-gde/dist/govpay-gde-api.war` |
 | Qualsiasi build | Artifact `govpay-gde-api` della run di GitHub Actions (retention 90 giorni) |
 | Build locale | `mvn clean install -P war`, in `target/govpay-gde-api.war` |
 
-Per estrarre il war dall'immagine di sviluppo (la versione è quella del `pom.xml` su `main`):
+Per estrarre il war dall'immagine di sviluppo (la versione è quella del `pom.xml` del ramo):
 
 ```bash
 id=$(docker create linkitaly/govpay-gde-api-dev:2.0.1-SNAPSHOT)
@@ -168,7 +168,7 @@ docker rm "${id}"
 
 ## Esecuzione con Docker
 
-L'immagine è pubblicata su Docker Hub come [linkitaly/govpay-gde-api](https://hub.docker.com/r/linkitaly/govpay-gde-api) (release) e `linkitaly/govpay-gde-api-dev` (sviluppo, a ogni push su `main`). Il servizio risponde sulla porta `10002`; i driver JDBC si montano in `/opt/jdbc-drivers`.
+L'immagine è pubblicata su Docker Hub come [linkitaly/govpay-gde-api](https://hub.docker.com/r/linkitaly/govpay-gde-api) (release) e `linkitaly/govpay-gde-api-dev` (sviluppo, a ogni push su `main` e sui rami di linea). Il servizio risponde sulla porta `10002`; i driver JDBC si montano in `/opt/jdbc-drivers`.
 
 ```bash
 docker run -d --name govpay-gde-api -p 10002:10002 \

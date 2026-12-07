@@ -1,5 +1,15 @@
 2026-12-07  Giuliano Pintori <pintori@link.it>
 
+	* [Build] Avanzamento versione 2.0.1 (rilascio per GovPay 3.10.0).
+
+	* [Documentazione] README allineato al ramo 3.10.x: versioni dei driver
+	JDBC aggiornate a quelle di govpay-bom 2.0.6 (anche in
+	docker/jdbc-drivers/README.md); esclusione dell'analisi OWASP con
+	-Ddependency-check.skip=true, perche' -Dowasp=none non disattiva
+	l'esecuzione del BOM; spring.jackson.default-property-inclusion non ha
+	effetto sulle risposte, che includono sempre i campi nulli; immagine di
+	sviluppo pubblicata anche dai rami di linea.
+
 	* [Dipendenze] govpay-common 2.0.5 (era 2.0.4): parent govpay-bom 2.0.6, nessuna
 	modifica di codice.
 
