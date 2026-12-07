@@ -161,7 +161,7 @@ Il war usa il datasource dell'application server, indicato con `spring.datasourc
 Per estrarre il war dall'immagine di sviluppo (la versione è quella del `pom.xml` del ramo):
 
 ```bash
-id=$(docker create linkitaly/govpay-gde-api-dev:2.0.1-SNAPSHOT)
+id=$(docker create linkitaly/govpay-gde-api-dev:2.0.2-SNAPSHOT)
 docker cp "${id}:/opt/govpay-gde/dist/govpay-gde-api.war" ./govpay-gde-api.war
 docker rm "${id}"
 ```
