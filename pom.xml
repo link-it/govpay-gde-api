@@ -29,7 +29,7 @@
 		<wagon-ssh-external.version>3.5.3</wagon-ssh-external.version>
 
 		<!-- govpay-common (not in BOM) -->
-		<govpay-common.version>2.0.4</govpay-common.version>
+		<govpay-common.version>2.0.5</govpay-common.version>
 
 		<owasp.falsePositives.dir>src/main/resources/owasp/falsePositives</owasp.falsePositives.dir>
 		<!-- owasp config -->
