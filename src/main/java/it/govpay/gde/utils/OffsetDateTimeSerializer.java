@@ -16,7 +16,7 @@ public class OffsetDateTimeSerializer extends StdScalarSerializer<OffsetDateTime
 
 	private static final long serialVersionUID = 1L;
 
-	private transient DateTimeFormatter formatterMillis = DateTimeFormatter.ofPattern(Costanti.PATTERN_TIMESTAMP_3_YYYY_MM_DD_T_HH_MM_SS_SSSXXX, Locale.getDefault());
+	private final DateTimeFormatter formatterMillis = DateTimeFormatter.ofPattern(Costanti.PATTERN_TIMESTAMP_3_YYYY_MM_DD_T_HH_MM_SS_SSSXXX, Locale.getDefault());
 
 	public OffsetDateTimeSerializer() {
 		super(OffsetDateTime.class);
