@@ -37,15 +37,15 @@ import jakarta.validation.Valid;
 @Controller
 public class GdeController implements EventiApi{
 
-	private Logger logger = LoggerFactory.getLogger(GdeController.class);
+	private static final Logger logger = LoggerFactory.getLogger(GdeController.class);
 
-	private EventoRepository eventoRepository;
+	private final EventoRepository eventoRepository;
 
-	private NuovoEventoMapperImpl nuovoEventoMapperImpl;
+	private final NuovoEventoMapperImpl nuovoEventoMapperImpl;
 
-	private EventoMapperImpl eventoMapperImpl;
+	private final EventoMapperImpl eventoMapperImpl;
 
-	private EventoSearchService eventoSearchService;
+	private final EventoSearchService eventoSearchService;
 
 	public GdeController(EventoRepository eventoRepository, NuovoEventoMapperImpl nuovoEventoMapperImpl,
 			EventoMapperImpl eventoMapperImpl, EventoSearchService eventoSearchService) {
@@ -57,19 +57,19 @@ public class GdeController implements EventiApi{
 
 	@Override
 	public ResponseEntity<Void> addEvento(@Valid NuovoEvento nuovoEvento) {
-		this.logger.info("Salvataggio evento [componente={}, categoria={}, tipo={}/{}, esito={}, idDominio={}, iuv={}]",
+		logger.info("Salvataggio evento [componente={}, categoria={}, tipo={}/{}, esito={}, idDominio={}, iuv={}]",
 				nuovoEvento.getComponente(), nuovoEvento.getCategoriaEvento(),
 				nuovoEvento.getTipoEvento(), nuovoEvento.getSottotipoEvento(),
 				nuovoEvento.getEsito(), nuovoEvento.getIdDominio(), nuovoEvento.getIuv());
-		if (this.logger.isTraceEnabled()) {
-			this.logger.trace("Salvataggio evento - payload completo: {}", nuovoEvento);
+		if (logger.isTraceEnabled()) {
+			logger.trace("Salvataggio evento - payload completo: {}", nuovoEvento);
 		}
 
 		EventoEntity entity = this.nuovoEventoMapperImpl.nuovoEventoToEventoEntity(nuovoEvento);
 		
 		entity = this.eventoRepository.save(entity);
 
-		this.logger.info("Salvataggio evento completato [id={}]", entity.getId());
+		logger.info("Salvataggio evento completato [id={}]", entity.getId());
 		
 		HttpHeaders headers = new HttpHeaders();
 
@@ -90,7 +90,7 @@ public class GdeController implements EventiApi{
 			String messaggi, Boolean total, PagingMode pagingMode,
 			OffsetDateTime cursorData, Long cursorId) {
 
-		this.logger.debug("Ricerca eventi [pagingMode={}, total={}]...", pagingMode, total);
+		logger.debug("Ricerca eventi [pagingMode={}, total={}]...", pagingMode, total);
 
 		EventoSearchQuery query = new EventoSearchQuery(offset, limit, dataDa, dataA, idDominio, iuv, ccp,
 				idA2A, idPendenza, codDocumento, categoriaEvento, esito, ruolo, sottotipoEvento, tipoEvento, componente,
@@ -109,20 +109,20 @@ public class GdeController implements EventiApi{
 			ret.addItemsItem(this.eventoMapperImpl.eventoEntityToEvento(evento));
 		}
 
-		this.logger.debug("Ricerca eventi completata [trovati={}, hasNext={}]", result.items().size(), result.hasNext());
+		logger.debug("Ricerca eventi completata [trovati={}, hasNext={}]", result.items().size(), result.hasNext());
 
 		return ResponseEntity.ok(ret);
 	}
 
 	@Override
 	public ResponseEntity<Evento> getEventoById(Long id) {
-		this.logger.info("Lettura evento: {}", id);
+		logger.info("Lettura evento: {}", id);
 		
 		ResponseEntity<Evento> res = this.eventoRepository.findById(id).map(this.eventoMapperImpl::eventoEntityToEvento)
 		.map(ResponseEntity::ok) 
 		.orElseThrow(ResourceNotFoundException::new);
 		
-		this.logger.info("Lettura evento completata.");
+		logger.info("Lettura evento completata.");
 		return res;
 	}
 }
