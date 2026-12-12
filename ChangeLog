@@ -1,3 +1,14 @@
+2026-12-12  Giuliano Pintori <pintori@link.it>
+
+	* [Release] Avanzata la versione del progetto da 2.0.2-SNAPSHOT a 2.0.2
+	(pom.xml, ChangeLog, RELEASE_NOTES.md).
+
+	* [Sonar] Correzione delle 8 code smell segnalate da SonarCloud: campi
+	final e logger static final in GdeController; formatter final senza
+	transient in OffsetDateTimeSerializer, perche' il serializer di Jackson 3
+	non e' Serializable; rimosso il campo mapper non usato in
+	UC_4_AddEventoFailTest.
+
 2026-12-09  Giuliano Pintori <pintori@link.it>
 
 	* [Build] Correzione: le release usano il token automatico del workflow
