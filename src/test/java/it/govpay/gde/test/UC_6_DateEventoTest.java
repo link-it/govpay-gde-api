@@ -114,9 +114,9 @@ class UC_6_DateEventoTest {
 
 	private static String evento(String dataEvento, String dataOraRichiesta, String dataOraRisposta) {
 		return """
-				{"categoriaEvento":"UTENTE","ruolo":"CLIENT","componente":"API_BACKOFFICE","esito":"OK",
-				 "idDominio":"%s","tipoEvento":"date","dataEvento":"%s",
-				 "parametriRichiesta":{"dataOraRichiesta":"%s"},
+				{"categoriaEvento":"UTENTE","ruolo":"CLIENT","componente":"API_BACKOFFICE","esito":"OK",\
+				 "idDominio":"%s","tipoEvento":"date","dataEvento":"%s",\
+				 "parametriRichiesta":{"dataOraRichiesta":"%s"},\
 				 "parametriRisposta":{"dataOraRisposta":"%s"}}"""
 				.formatted(Costanti.ID_DOMINIO_1, dataEvento, dataOraRichiesta, dataOraRisposta);
 	}
