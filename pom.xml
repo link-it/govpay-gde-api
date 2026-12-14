@@ -39,6 +39,7 @@
 		<owasp.ossindex.prevents429.sleep>5</owasp.ossindex.prevents429.sleep> <!-- https://github.com/sonatype/ossindex-maven/issues/17 -->
 
 		<sonar.coverage.exclusions>**/test/**,**/*Test*.java</sonar.coverage.exclusions>
+		<sonar.exclusions>.github/**</sonar.exclusions> <!-- script della pipeline (es. analisi delle licenze): non fanno parte del prodotto -->
 	</properties>
 
 	<profiles>
