@@ -98,9 +98,7 @@ public class GdeController implements EventiApi{
 
 		EventoSearchResult result = this.eventoSearchService.search(query);
 
-		PageInfo pageInfo = query.isCursorMode()
-				? new PageInfo(0L, query.limitOrDefault())
-				: new PageInfo(query.offsetOrDefault(), query.limitOrDefault());
+		PageInfo pageInfo = new PageInfo(query.isCursorMode() ? 0L : query.offsetOrDefault(), query.limitOrDefault());
 		pageInfo.setHasNext(result.hasNext());
 		pageInfo.setTotal(result.total());
 
