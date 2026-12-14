@@ -71,8 +71,11 @@ class UC_6_DateEventoTest {
 
 		assertEquals(attesa, this.jdbcTemplate.queryForObject("select data from eventi where id = ?",
 				(rs, i) -> rs.getObject(1, LocalDateTime.class), id));
-		assertEquals(attesa, LocalDateTime.parse(parametri("parametri_richiesta", id).getString("dataOraRichiesta")));
-		assertEquals(attesa, LocalDateTime.parse(parametri("parametri_risposta", id).getString("dataOraRisposta")));
+		JsonObject[] parametri = this.jdbcTemplate.queryForObject(
+				"select parametri_richiesta, parametri_risposta from eventi where id = ?",
+				(rs, i) -> new JsonObject[] { json(rs.getBytes(1)), json(rs.getBytes(2)) }, id);
+		assertEquals(attesa, LocalDateTime.parse(parametri[0].getString("dataOraRichiesta")));
+		assertEquals(attesa, LocalDateTime.parse(parametri[1].getString("dataOraRisposta")));
 
 		MvcResult result = this.mockMvc.perform(get(Costanti.EVENTO_PATH, id))
 				.andExpect(status().isOk())
@@ -116,11 +119,6 @@ class UC_6_DateEventoTest {
 				 "parametriRichiesta":{"dataOraRichiesta":"%s"},
 				 "parametriRisposta":{"dataOraRisposta":"%s"}}"""
 				.formatted(Costanti.ID_DOMINIO_1, dataEvento, dataOraRichiesta, dataOraRisposta);
-	}
-
-	private JsonObject parametri(String colonna, long id) {
-		return json(this.jdbcTemplate.queryForObject("select " + colonna + " from eventi where id = ?",
-				byte[].class, id));
 	}
 
 	private static JsonObject json(byte[] contenuto) {

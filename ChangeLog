@@ -1,3 +1,21 @@
+2026-12-14  Giuliano Pintori <pintori@link.it>
+
+	* [Release] Avanzata la versione del progetto da 2.0.3-SNAPSHOT a 2.0.3
+	(pom.xml, ChangeLog, RELEASE_NOTES.md).
+
+	* [Sonar] Correzione delle 7 segnalazioni dell'analisi locale: in
+	GdeController la condizione e' dentro il costruttore di PageInfo; in
+	UC_3_AddEventoTest le asserzioni sui campi comuni sono in
+	verificaCampiComuni e i campi nulli si controllano con un ciclo, sotto le
+	25 asserzioni per metodo. I campi controllati sono gli stessi.
+
+	* [Sonar] Esclusa la cartella .github dalle analisi (sonar.exclusions nel
+	pom): gli script della pipeline non fanno parte del prodotto.
+
+	* [Sonar] UC_6_DateEventoTest: query con testo fisso al posto del nome di
+	colonna concatenato, segnalato da FindSecBugs come possibile SQL
+	injection (SQL_INJECTION_SPRING_JDBC).
+
 2026-12-13  Giuliano Pintori <pintori@link.it>
 
 	* [Build] Job build: anche le versioni del plugin OWASP e del progetto si
@@ -8,6 +26,11 @@
 	con help:evaluate -Doutput invece che con -q -DforceStdout, cosi' un
 	errore di Maven compare nel log. Prima il passo poteva fallire dopo
 	minuti senza alcun messaggio.
+
+2026-12-12  Giuliano Pintori <pintori@link.it>
+
+	* [Release] Avanzata la versione del progetto da 2.0.2 a 2.0.3-SNAPSHOT
+	per lo sviluppo successivo al rilascio della 2.0.2 (pom.xml, README.md).
 
 2026-12-12  Giuliano Pintori <pintori@link.it>
 
