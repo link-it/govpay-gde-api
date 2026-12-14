@@ -1,3 +1,18 @@
+2026-12-14  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] Correzione delle 7 segnalazioni dell'analisi locale: in
+	GdeController la condizione e' dentro il costruttore di PageInfo; in
+	UC_3_AddEventoTest le asserzioni sui campi comuni sono in
+	verificaCampiComuni e i campi nulli si controllano con un ciclo, sotto le
+	25 asserzioni per metodo. I campi controllati sono gli stessi.
+
+	* [Sonar] Esclusa la cartella .github dalle analisi (sonar.exclusions nel
+	pom): gli script della pipeline non fanno parte del prodotto.
+
+	* [Sonar] UC_6_DateEventoTest: query con testo fisso al posto del nome di
+	colonna concatenato, segnalato da FindSecBugs come possibile SQL
+	injection (SQL_INJECTION_SPRING_JDBC).
+
 2026-12-13  Giuliano Pintori <pintori@link.it>
 
 	* [Build] Job build: anche le versioni del plugin OWASP e del progetto si
@@ -8,6 +23,14 @@
 	con help:evaluate -Doutput invece che con -q -DforceStdout, cosi' un
 	errore di Maven compare nel log. Prima il passo poteva fallire dopo
 	minuti senza alcun messaggio.
+
+2026-12-12  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] Correzione delle 8 code smell segnalate da SonarCloud: campi
+	final e logger static final in GdeController; formatter final senza
+	transient in OffsetDateTimeSerializer, perche' il serializer di Jackson 3
+	non e' Serializable; rimosso il campo mapper non usato in
+	UC_4_AddEventoFailTest.
 
 2026-12-09  Giuliano Pintori <pintori@link.it>
 
