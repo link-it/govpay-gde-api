@@ -89,3 +89,6 @@ Thumbs.db
 
 # Report di docker/scan_image.sh
 image-scan-report/
+
+# Configurazione locale di sviluppo: contiene credenziali, resta fuori dal repository
+src/main/resources/application-dev.properties
