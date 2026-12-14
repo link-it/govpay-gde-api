@@ -11,6 +11,7 @@ import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.TimeZone;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -134,31 +135,12 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
-		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
-		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
-		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
+		verificaCampiComuni(nuovoEvento, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
-		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
-		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
-		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));        
-		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
-		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
-		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
-		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
-		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
 		assertEquals(nuovoEvento.getCodDocumento(), eventoDetail.getString("codDocumento"));
-		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
-		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
-		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
 		assertEquals(nuovoEvento.getRuolo().toString(), eventoDetail.getString("ruolo"));
-		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
-		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
-		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
-		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
-		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
 	}
 
 	@Test
@@ -226,30 +208,11 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
-		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
-		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
-		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
+		verificaCampiComuni(nuovoEvento, eventoDetail);
 		assertNotNull(eventoDetail.get("datiPagoPA"));
-		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
-		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
-		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));        
-		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
-		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
-		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
-		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
-		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
-		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
-		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
-		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
 		assertEquals(nuovoEvento.getRuolo().toString(), eventoDetail.getString("ruolo"));
-		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
-		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
-		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
-		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
-		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
 
 		JsonObject datiPagoPADetail = eventoDetail.getJsonObject("datiPagoPA");
 		assertEquals(datiPagoPA.getIdCanale(), datiPagoPADetail.getString("idCanale"));
@@ -328,30 +291,11 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
-		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
-		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
-		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
+		verificaCampiComuni(nuovoEvento, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
-		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
-		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
-		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));        
-		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
-		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
-		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
-		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
-		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
-		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
-		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
-		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
 		assertNotNull(eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
 		assertEquals(nuovoEvento.getRuolo().toString(), eventoDetail.getString("ruolo"));
-		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
-		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
-		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
-		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
-		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
 
 		JsonObject parametriRichiestaDetail = eventoDetail.getJsonObject("parametriRichiesta");
 		assertEquals(parametriRichiesta.getDataOraRichiesta().format(Costanti.DEFAULT_FORMATTER), parametriRichiestaDetail.getString("dataOraRichiesta"));
@@ -427,30 +371,11 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
-		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
-		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
-		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
+		verificaCampiComuni(nuovoEvento, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
-		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
-		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
-		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));        
-		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
-		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
-		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
-		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
-		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
-		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
-		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
-		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
 		assertNotNull(eventoDetail.get("parametriRisposta"));
 		assertEquals(nuovoEvento.getRuolo().toString(), eventoDetail.getString("ruolo"));
-		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
-		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
-		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
-		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
-		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
 
 		JsonObject parametriRispostaDetail = eventoDetail.getJsonObject("parametriRisposta");
 		assertEquals(parametriRisposta.getDataOraRisposta().format(Costanti.DEFAULT_FORMATTER), parametriRispostaDetail.getString("dataOraRisposta"));
@@ -515,30 +440,11 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("categoriaEvento"));
-		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
-		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
-		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
-		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
+		verificaCampiComuni(nuovoEvento, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
-		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
-		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
-		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));        
-		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
-		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
-		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
-		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
-		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
-		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
-		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
-		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
 		assertNotNull(eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("ruolo"));
-		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
-		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
-		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
-		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
-		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
 	}
 
 	@Test
@@ -565,32 +471,36 @@ class UC_3_AddEventoTest {
 
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("categoriaEvento"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("ccp"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("clusterId"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("componente"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("dataEvento"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("dettaglioEsito"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("durataEvento"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("esito"));        
-		assertEquals(JsonValue.NULL, eventoDetail.get("idA2A"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("idDominio"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("idFr"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("idPagamento"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("idPendenza"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("idRiconciliazione"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("idTracciato"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("iuv"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("ruolo"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("severita"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("sottotipoEsito"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("sottotipoEvento"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("tipoEvento"));
-		assertEquals(JsonValue.NULL, eventoDetail.get("transactionId"));
+		for (String campo : List.of(
+				"categoriaEvento", "ccp", "clusterId", "componente", "dataEvento", "datiPagoPA",
+				"dettaglioEsito", "durataEvento", "esito", "idA2A", "idDominio", "idFr", "idPagamento",
+				"idPendenza", "idRiconciliazione", "idTracciato", "iuv", "parametriRichiesta",
+				"parametriRisposta", "ruolo", "severita", "sottotipoEsito", "sottotipoEvento", "tipoEvento",
+				"transactionId")) {
+			assertEquals(JsonValue.NULL, eventoDetail.get(campo), campo);
+		}
+	}
 
-
+	private static void verificaCampiComuni(NuovoEvento nuovoEvento, JsonObject eventoDetail) {
+		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
+		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
+		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
+		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
+		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
+		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
+		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));
+		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
+		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
+		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
+		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
+		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
+		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
+		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
+		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
+		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
+		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
+		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
+		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
+		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
 	}
 }
