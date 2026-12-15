@@ -364,7 +364,7 @@ class UC_1_FindEventiTest {
 								)
 					.andExpect(status().isOk())
 					.andExpect(jsonPath("$.page.total").doesNotExist())
-					.andExpect(jsonPath("$.page.hasNext", is(true)))
+					.andExpect(jsonPath("$.page.hasNext", is(Boolean.TRUE)))
 					.andExpect(jsonPath("$.items.length()", is(1)));
 
 		this.mockMvc.perform(get(Costanti.EVENTI_PATH)
@@ -372,7 +372,7 @@ class UC_1_FindEventiTest {
 								.param("limit", "1")
 								)
 					.andExpect(status().isOk())
-					.andExpect(jsonPath("$.page.hasNext", is(false)));
+					.andExpect(jsonPath("$.page.hasNext", is(Boolean.FALSE)));
 	}
 
 	@Test
@@ -384,7 +384,7 @@ class UC_1_FindEventiTest {
 								.param("limit", "1")
 								)
 					.andExpect(status().isOk())
-					.andExpect(jsonPath("$.page.hasNext", is(true)))
+					.andExpect(jsonPath("$.page.hasNext", is(Boolean.TRUE)))
 					.andExpect(jsonPath("$.items[0].componente", is("API_PENDENZE")))
 					.andReturn();
 
@@ -403,7 +403,7 @@ class UC_1_FindEventiTest {
 								.param("cursorId", Long.toString(id))
 								)
 					.andExpect(status().isOk())
-					.andExpect(jsonPath("$.page.hasNext", is(false)))
+					.andExpect(jsonPath("$.page.hasNext", is(Boolean.FALSE)))
 					.andExpect(jsonPath("$.items[0].componente", is("API_BACKOFFICE")));
 	}
 
