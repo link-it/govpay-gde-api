@@ -152,18 +152,11 @@ public class EventoFilters {
 		if (categoriaEvento == null) {
 			return null;
 		}
-		it.govpay.gde.entity.EventoEntity.CategoriaEvento cat = null;
-		switch (categoriaEvento) {
-		case INTERFACCIA:
-			cat = it.govpay.gde.entity.EventoEntity.CategoriaEvento.I;
-			break;
-		case INTERNO:
-			cat = it.govpay.gde.entity.EventoEntity.CategoriaEvento.B;
-			break;
-		case UTENTE:
-			cat = it.govpay.gde.entity.EventoEntity.CategoriaEvento.U;
-			break;
-		}
+		it.govpay.gde.entity.EventoEntity.CategoriaEvento cat = switch (categoriaEvento) {
+		case INTERFACCIA -> it.govpay.gde.entity.EventoEntity.CategoriaEvento.I;
+		case INTERNO -> it.govpay.gde.entity.EventoEntity.CategoriaEvento.B;
+		case UTENTE -> it.govpay.gde.entity.EventoEntity.CategoriaEvento.U;
+		};
 
 		return addEqualCondition(EventoEntity_.CATEGORIA_EVENTO,cat);
 	}
@@ -172,18 +165,11 @@ public class EventoFilters {
 		if (esito == null) {
 			return null;
 		}
-		it.govpay.gde.entity.EventoEntity.EsitoEvento es = null;
-		switch (esito) {
-		case FAIL:
-			es = it.govpay.gde.entity.EventoEntity.EsitoEvento.FAIL;
-			break;
-		case KO:
-			es = it.govpay.gde.entity.EventoEntity.EsitoEvento.KO;
-			break;
-		case OK:
-			es = it.govpay.gde.entity.EventoEntity.EsitoEvento.OK;
-			break;
-		}
+		it.govpay.gde.entity.EventoEntity.EsitoEvento es = switch (esito) {
+		case FAIL -> it.govpay.gde.entity.EventoEntity.EsitoEvento.FAIL;
+		case KO -> it.govpay.gde.entity.EventoEntity.EsitoEvento.KO;
+		case OK -> it.govpay.gde.entity.EventoEntity.EsitoEvento.OK;
+		};
 		return addEqualCondition(EventoEntity_.ESITO_EVENTO,es);
 	}
 
@@ -191,12 +177,9 @@ public class EventoFilters {
 		if (ruolo == null) {
 			return null;
 		}
-		it.govpay.gde.entity.EventoEntity.RuoloEvento r= null;
-		if(RuoloEvento.CLIENT.equals(ruolo)) {
-			r = it.govpay.gde.entity.EventoEntity.RuoloEvento.C;
-		} else {
-			r = it.govpay.gde.entity.EventoEntity.RuoloEvento.S;
-		}
+		it.govpay.gde.entity.EventoEntity.RuoloEvento r = ruolo == RuoloEvento.CLIENT
+				? it.govpay.gde.entity.EventoEntity.RuoloEvento.C
+				: it.govpay.gde.entity.EventoEntity.RuoloEvento.S;
 
 		return addEqualCondition(EventoEntity_.RUOLO_EVENTO,r);
 	}

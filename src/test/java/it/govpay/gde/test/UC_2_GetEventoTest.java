@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -145,7 +146,7 @@ class UC_2_GetEventoTest {
 	void UC_2_05_GetEvento_InvalidParametriRichiesta() throws Exception {
 
 		EventoEntity eventoEntity = new EventoEntity();
-		byte[] parametriRichiesta = "AAAAAAAA".getBytes();
+		byte[] parametriRichiesta = "AAAAAAAA".getBytes(StandardCharsets.UTF_8);
 		eventoEntity.setParametriRichiesta(parametriRichiesta );
 		this.eventoRepository.save(eventoEntity);
 
@@ -174,7 +175,7 @@ class UC_2_GetEventoTest {
 	void UC_2_06_GetEvento_InvalidParametriRisposta() throws Exception {
 
 		EventoEntity eventoEntity = new EventoEntity();
-		byte[] parametriRisposta = "AAAAAAAA".getBytes();
+		byte[] parametriRisposta = "AAAAAAAA".getBytes(StandardCharsets.UTF_8);
 		eventoEntity.setParametriRisposta(parametriRisposta );
 		this.eventoRepository.save(eventoEntity);
 

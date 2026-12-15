@@ -125,7 +125,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -198,7 +198,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -281,7 +281,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -361,7 +361,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -430,7 +430,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -462,7 +462,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
