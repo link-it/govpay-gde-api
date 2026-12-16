@@ -1,5 +1,27 @@
 # Release Notes
 
+## 2.0.4 — 2026-12-16
+
+Versione di manutenzione del Giornale degli Eventi per la linea GovPay 3.10. Corregge altre segnalazioni di qualità del codice e toglie dal repository il file di configurazione del profilo di sviluppo. Nessuna modifica di comportamento delle API.
+
+### Correzioni — Qualità del codice (SpotBugs, fb-contrib)
+
+- `EventoFilters`: i filtri per categoria ed esito usano uno switch che restituisce direttamente il valore, senza variabili enum inizializzate a `null`; il filtro per ruolo confronta l'enum con `==`. Il comportamento non cambia.
+- Test `UC_1_FindEventiTest`, `UC_2_GetEventoTest`, `UC_3_AddEventoTest`, `UC_6_DateEventoTest`: charset esplicito in `getBytes`, `char` al posto di stringhe di un carattere, niente conversioni inutili di boolean, niente array con indici costanti, stringhe di formato senza `\n`; `verificaCampiComuni` confronta il JSON inviato con quello letto.
+
+### Correzioni — Configurazione di sviluppo
+
+- `src/main/resources/application-dev.properties` non è più nel repository (è in `.gitignore`): conteneva le credenziali del database di sviluppo locale. Chi usa il profilo `dev` tiene il file in locale. Il war, il jar e le immagini Docker non lo usavano.
+
+### Compatibilità
+
+Nessun cambiamento rispetto alla 2.0.3:
+
+- GovPay 3.10
+- Java 21 (runtime delle immagini Docker: Java 25)
+- parent `govpay-bom` 2.0.6, `govpay-common` 2.0.5
+- contratto OpenAPI, configurazione di produzione, database e Dockerfile invariati
+
 ## 2.0.3 — 2026-12-14
 
 Versione di manutenzione del Giornale degli Eventi per la linea GovPay 3.10. Completa la pulizia delle segnalazioni di qualità del codice e rende più leggibili gli errori della pipeline di build. Nessuna modifica di comportamento delle API.
