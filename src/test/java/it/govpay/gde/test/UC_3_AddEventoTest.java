@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.io.ByteArrayInputStream;
+import java.io.StringReader;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.time.OffsetDateTime;
@@ -124,7 +125,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -135,7 +136,7 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		verificaCampiComuni(nuovoEvento, eventoDetail);
+		verificaCampiComuni(body, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
 		assertEquals(nuovoEvento.getCodDocumento(), eventoDetail.getString("codDocumento"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
@@ -197,7 +198,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -208,7 +209,7 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		verificaCampiComuni(nuovoEvento, eventoDetail);
+		verificaCampiComuni(body, eventoDetail);
 		assertNotNull(eventoDetail.get("datiPagoPA"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
@@ -280,7 +281,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -291,7 +292,7 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		verificaCampiComuni(nuovoEvento, eventoDetail);
+		verificaCampiComuni(body, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
 		assertNotNull(eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
@@ -360,7 +361,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -371,7 +372,7 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(nuovoEvento.getCategoriaEvento().toString(), eventoDetail.getString("categoriaEvento"));
-		verificaCampiComuni(nuovoEvento, eventoDetail);
+		verificaCampiComuni(body, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRichiesta"));
 		assertNotNull(eventoDetail.get("parametriRisposta"));
@@ -429,7 +430,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -440,7 +441,7 @@ class UC_3_AddEventoTest {
 		assertNotNull(eventoDetail);
 		assertEquals(idEvento, eventoDetail.getInt("id"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("categoriaEvento"));
-		verificaCampiComuni(nuovoEvento, eventoDetail);
+		verificaCampiComuni(body, eventoDetail);
 		assertEquals(JsonValue.NULL, eventoDetail.get("datiPagoPA"));
 		assertNotNull(eventoDetail.get("parametriRichiesta"));
 		assertEquals(JsonValue.NULL, eventoDetail.get("parametriRisposta"));
@@ -461,7 +462,7 @@ class UC_3_AddEventoTest {
 		String locationDettaglioEvento = result.getResponse().getHeader("Location");
 
 		// estrazione idEvento
-		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf("/")+1));
+		int idEvento = Integer.parseInt(locationDettaglioEvento.substring(locationDettaglioEvento.lastIndexOf('/')+1));
 
 		result = this.mockMvc.perform(get(Costanti.EVENTO_PATH,idEvento))
 				.andExpect(status().isOk())
@@ -481,26 +482,17 @@ class UC_3_AddEventoTest {
 		}
 	}
 
-	private static void verificaCampiComuni(NuovoEvento nuovoEvento, JsonObject eventoDetail) {
-		assertEquals(nuovoEvento.getCcp(), eventoDetail.getString("ccp"));
-		assertEquals(nuovoEvento.getClusterId(), eventoDetail.getString("clusterId"));
-		assertEquals(nuovoEvento.getComponente().toString(), eventoDetail.getString("componente"));
-		assertEquals(nuovoEvento.getDataEvento().format(Costanti.DEFAULT_FORMATTER), eventoDetail.getString("dataEvento"));
-		assertEquals(nuovoEvento.getDettaglioEsito(), eventoDetail.getString("dettaglioEsito"));
-		assertEquals(nuovoEvento.getDurataEvento().intValue(), eventoDetail.getInt("durataEvento"));
-		assertEquals(nuovoEvento.getEsito().toString(), eventoDetail.getString("esito"));
-		assertEquals(nuovoEvento.getIdA2A(), eventoDetail.getString("idA2A"));
-		assertEquals(nuovoEvento.getIdDominio(), eventoDetail.getString("idDominio"));
-		assertEquals(nuovoEvento.getIdFr(), eventoDetail.getInt("idFr"));
-		assertEquals(nuovoEvento.getIdPagamento(), eventoDetail.getString("idPagamento"));
-		assertEquals(nuovoEvento.getIdPendenza(), eventoDetail.getString("idPendenza"));
-		assertEquals(nuovoEvento.getIdRiconciliazione(), eventoDetail.getInt("idRiconciliazione"));
-		assertEquals(nuovoEvento.getIdTracciato(), eventoDetail.getInt("idTracciato"));
-		assertEquals(nuovoEvento.getIuv(), eventoDetail.getString("iuv"));
-		assertEquals(nuovoEvento.getSeverita(), eventoDetail.getInt("severita"));
-		assertEquals(nuovoEvento.getSottotipoEsito(), eventoDetail.getString("sottotipoEsito"));
-		assertEquals(nuovoEvento.getSottotipoEvento(), eventoDetail.getString("sottotipoEvento"));
-		assertEquals(nuovoEvento.getTipoEvento(), eventoDetail.getString("tipoEvento"));
-		assertEquals(nuovoEvento.getTransactionId(), eventoDetail.getString("transactionId"));
+	/** Campi che l'evento letto deve avere uguali a quelli inviati alla creazione. */
+	private static final List<String> CAMPI_COMUNI = List.of("ccp", "clusterId", "componente", "dataEvento",
+			"dettaglioEsito", "durataEvento", "esito", "idA2A", "idDominio", "idFr", "idPagamento", "idPendenza",
+			"idRiconciliazione", "idTracciato", "iuv", "severita", "sottotipoEsito", "sottotipoEvento", "tipoEvento",
+			"transactionId");
+
+	private static void verificaCampiComuni(String inviato, JsonObject eventoDetail) {
+		JsonObject richiesta = Json.createReader(new StringReader(inviato)).readObject();
+		for (String campo : CAMPI_COMUNI) {
+			assertNotNull(richiesta.get(campo), campo);
+			assertEquals(richiesta.get(campo), eventoDetail.get(campo), campo);
+		}
 	}
 }
