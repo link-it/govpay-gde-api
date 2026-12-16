@@ -1,4 +1,25 @@
+2026-12-15  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] Correzione delle segnalazioni MEDIUM di fb-contrib: in
+	EventoFilters lo switch restituisce direttamente il valore dell'enum,
+	senza inizializzarla a null, e le enum si confrontano con ==; nei test
+	UC_1_FindEventiTest is(Boolean.TRUE/FALSE), UC_2_GetEventoTest
+	getBytes(StandardCharsets.UTF_8) e UC_3_AddEventoTest lastIndexOf('/').
+	Il comportamento non cambia.
+
 2026-12-14  Giuliano Pintori <pintori@link.it>
+
+	* [Sonar] UC_3_AddEventoTest: verificaCampiComuni confronta i campi del
+	JSON inviato con quelli dell'evento letto, invece di usare i getter del
+	modello (CE_CLASS_ENVY).
+
+	* [Sonar] UC_6_DateEventoTest: record Parametri al posto dell'array con
+	indici costanti e stringa di formato senza a capo.
+
+	* [Sonar] application-dev.properties tolto dal repository e aggiunto a
+	.gitignore: conteneva le credenziali del database di sviluppo locale.
+	Il file resta configurabile in locale; il profilo dev non e' usato
+	dalle immagini ne' dai test.
 
 	* [Sonar] Correzione delle 7 segnalazioni dell'analisi locale: in
 	GdeController la condizione e' dentro il costruttore di PageInfo; in
